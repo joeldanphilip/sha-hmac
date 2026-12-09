@@ -9,14 +9,14 @@ hierarchy yet.
 
 ```mermaid
 flowchart LR
-    IN[Byte/word input]
-    STREAM[Streaming adapter<br/>fixed length at admission]
-    DIGEST[Digest adapter<br/>bounded message buffer]
-    HMAC[HMAC adapter<br/>key normalization + two passes]
-    KDF[HKDF • PBKDF2<br/>TLS 1.2 PRF]
-    CORE[prim_sha2_32<br/>one 32-bit input datapath]
-    PAD[Mode-aware padding<br/>64/128-byte blocks]
-    OUT[Canonical digest/output blocks]
+    IN["Byte/word input"]
+    STREAM["Streaming adapter<br/>fixed length at admission"]
+    DIGEST["Digest adapter<br/>bounded message buffer"]
+    HMAC["HMAC adapter<br/>key normalization + two passes"]
+    KDF["HKDF • PBKDF2<br/>TLS 1.2 PRF"]
+    CORE["prim_sha2_32<br/>one 32-bit input datapath"]
+    PAD["Mode-aware padding<br/>64/128-byte blocks"]
+    OUT["Canonical digest/output blocks"]
 
     IN --> STREAM
     IN --> DIGEST
