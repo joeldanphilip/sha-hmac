@@ -1,0 +1,5 @@
+checking package dependencies
+compiling /home/joel/Documents/trusted-soc/sha/tests/sha2-hmac/TbSha2Hmac.bsv
+code generation for mkTbSha2Hmac starts
+Verilog file created: /tmp/warden-sha2-hmac-bsv-fe7k84z7/mkTbSha2Hmac.v
+All packages are up to date.

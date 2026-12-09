@@ -1,0 +1,3 @@
+FAIL sha1 key=0 msg=0
+expected fbdb1d1b18aa6c08324b7d64b71fb76370690e1d
+actual   8efc56b60fbc79abcad7e093408cf4797bd5c4fa

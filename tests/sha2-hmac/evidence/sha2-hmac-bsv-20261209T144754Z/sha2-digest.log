@@ -1,0 +1,28 @@
+PASS sha1 msg=0 cycles=103
+PASS sha1 msg=1 cycles=102
+PASS sha1 msg=3 cycles=102
+PASS sha1 msg=63 cycles=199
+PASS sha1 msg=65 cycles=198
+PASS sha224 msg=0 cycles=87
+PASS sha224 msg=1 cycles=86
+PASS sha224 msg=3 cycles=86
+PASS sha224 msg=63 cycles=167
+PASS sha224 msg=65 cycles=166
+PASS sha256 msg=0 cycles=87
+PASS sha256 msg=1 cycles=86
+PASS sha256 msg=3 cycles=86
+PASS sha256 msg=63 cycles=167
+PASS sha256 msg=65 cycles=166
+PASS sha384 msg=0 cycles=103
+PASS sha384 msg=1 cycles=103
+PASS sha384 msg=3 cycles=103
+PASS sha384 msg=127 cycles=215
+PASS sha384 msg=129 cycles=216
+PASS sha512 msg=0 cycles=103
+PASS sha512 msg=1 cycles=103
+PASS sha512 msg=3 cycles=103
+PASS sha512 msg=127 cycles=215
+PASS sha512 msg=129 cycles=216
+FAIL sha512_224 message=0
+expected 6ed0dd02806fa89e25de060c19d3ac86cabb87d6a0ddd05c333b84f4
+actual   806fa89e25de060c19d3ac86cabb87d6a0ddd05c333b84f46de948d7

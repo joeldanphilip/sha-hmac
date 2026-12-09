@@ -1,0 +1,39 @@
+PASS sha1 key=0 msg=0 cycles=397
+PASS sha1 key=0 msg=3 cycles=397
+PASS sha1 key=0 msg=65 cycles=494
+PASS sha1 key=65 msg=0 cycles=594
+PASS sha1 key=65 msg=3 cycles=594
+PASS sha1 key=65 msg=65 cycles=691
+PASS sha224 key=0 msg=0 cycles=333
+PASS sha224 key=0 msg=3 cycles=333
+PASS sha224 key=0 msg=65 cycles=414
+PASS sha224 key=65 msg=0 cycles=498
+PASS sha224 key=65 msg=3 cycles=498
+PASS sha224 key=65 msg=65 cycles=579
+PASS sha256 key=0 msg=0 cycles=333
+PASS sha256 key=0 msg=3 cycles=333
+PASS sha256 key=0 msg=65 cycles=414
+PASS sha256 key=65 msg=0 cycles=498
+PASS sha256 key=65 msg=3 cycles=498
+PASS sha256 key=65 msg=65 cycles=579
+PASS sha384 key=0 msg=0 cycles=435
+PASS sha384 key=0 msg=3 cycles=437
+PASS sha384 key=0 msg=129 cycles=550
+PASS sha384 key=129 msg=0 cycles=650
+PASS sha384 key=129 msg=3 cycles=652
+PASS sha384 key=129 msg=129 cycles=765
+PASS sha512 key=0 msg=0 cycles=437
+PASS sha512 key=0 msg=3 cycles=439
+PASS sha512 key=0 msg=129 cycles=552
+PASS sha512 key=129 msg=0 cycles=652
+PASS sha512 key=129 msg=3 cycles=654
+PASS sha512 key=129 msg=129 cycles=767
+PASS sha512_224 key=0 msg=0 cycles=432
+PASS sha512_224 key=0 msg=3 cycles=434
+PASS sha512_224 key=0 msg=129 cycles=547
+PASS sha512_224 key=129 msg=0 cycles=647
+PASS sha512_224 key=129 msg=3 cycles=649
+PASS sha512_224 key=129 msg=129 cycles=762
+FAIL sha512_256 key=0 msg=0
+expected b79c9951df595274582dc094a1ba46c33e4a36878b2d83cb8553f0fe467dcdcf
+actual   65ab661aecc99b6f640eef08e126b90128376d5b37d7b64d0dff3864b18324b2
