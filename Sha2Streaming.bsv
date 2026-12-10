@@ -24,6 +24,7 @@ interface IfcSha2Streaming;
   method Bool error;
   method Bit#(512) digest;
   method Bit#(64) acceptedBytes;
+  method Action clear;
 endinterface
 
 function Bool validMask(Bit#(4) mask);
@@ -114,7 +115,8 @@ module mkSha2Streaming(IfcSha2Streaming);
     state <= SDone;
   endrule
 
-  method Action start(Sha2Mode mode, Bit#(64) messageBytes) if (state == SIdle);
+  method Action start(Sha2Mode mode, Bit#(64) messageBytes)
+      if (state == SIdle || state == SDone || state == SError);
     modeR <= mode;
     messageBytesR <= messageBytes;
     acceptedBytesR <= 0;
@@ -160,6 +162,21 @@ module mkSha2Streaming(IfcSha2Streaming);
   method Bool error = state == SError;
   method Bit#(512) digest = digestR;
   method Bit#(64) acceptedBytes = acceptedBytesR;
+  // DASH reuses one prim_sha2_32 instance for digest, HMAC phases and the
+  // private measurement sidebands. The standalone contract previously
+  // retired an instance after SDone; this integration acknowledgement returns
+  // the controller to SIdle after its result has been consumed.
+  method Action clear if (state == SDone || state == SError);
+    state <= SIdle;
+    messageBytesR <= 0;
+    acceptedBytesR <= 0;
+    pendingDataR <= 0;
+    pendingMaskR <= 0;
+    pendingR <= False;
+    partialR <= False;
+    finishR <= False;
+    digestR <= 0;
+  endmethod
 endmodule
 
 endpackage

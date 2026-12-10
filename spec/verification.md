@@ -5,7 +5,7 @@
 | Check | Command | Result |
 |---|---|---|
 | Complete digest/HMAC sweep | `bash sha/tests/sha2-hmac/run.sh` | PASS: 161 digest and 945 HMAC vectors |
-| Streaming adapter | `python3 sha/tests/streaming/run.py` | PASS: 8 vectors, including zero, partial, and 4097-byte input |
+| Streaming adapter | `python3 sha/tests/streaming/run.py` | PASS: 8 vectors, including zero, partial, and 4097-byte input; alternate vectors restart from `done` or `clear` first |
 | KDF Python references | `python3 sha/tests/kdf/run_python.py` | PASS: SHA/HMAC, HKDF, PBKDF2, TLS-PRF reference vectors |
 | KDF BSV/Verilator | `python3 sha/tests/kdf/run_hdl.py` | PASS: HKDF, PBKDF2, TLS-PRF |
 

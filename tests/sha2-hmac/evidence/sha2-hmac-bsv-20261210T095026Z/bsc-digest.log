@@ -1,0 +1,293 @@
+checking package dependencies
+compiling /home/joel/Documents/trusted-soc/sha/Sha2Bsv.bsv
+compiling /home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv
+code generation for mkSha2Digest starts
+Verilog file created: /tmp/warden-sha2-hmac-bsv-ipbuk2a7/mkSha2Digest.v
+code generation for mkSha2Hmac starts
+Verilog file created: /tmp/warden-sha2-hmac-bsv-ipbuk2a7/mkSha2Hmac.v
+compiling /home/joel/Documents/trusted-soc/sha/tests/sha2-hmac/TbSha2Digest.bsv
+code generation for mkTbSha2Digest starts
+Verilog file created: /tmp/warden-sha2-hmac-bsv-ipbuk2a7/mkTbSha2Digest.v
+All packages are up to date.
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 92, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "enterFeed". Conflicts:
+    "configure" cannot fire before "enterFeed":
+      calls to
+	state.write vs. state.read
+	messageBytesR.write vs. messageBytesR.read
+    "enterFeed" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 92, column 8: (G0010)
+  Rule "start" was treated as more urgent than "enterFeed". Conflicts:
+    "start" cannot fire before "enterFeed":
+      calls to state.write vs. state.read
+    "enterFeed" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 92, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "acceptWord". Conflicts:
+    "configure" cannot fire before "acceptWord":
+      calls to
+	state.write vs. state.read
+	messageBytesR.write vs. messageBytesR.read
+    "acceptWord" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 92, column 8: (G0010)
+  Rule "start" was treated as more urgent than "acceptWord". Conflicts:
+    "start" cannot fire before "acceptWord":
+      calls to
+	state.write vs. state.read
+	feedWordR.write vs. feedWordR.read
+    "acceptWord" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 92, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "finish". Conflicts:
+    "configure" cannot fire before "finish":
+      calls to state.write vs. state.read
+    "finish" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 92, column 8: (G0010)
+  Rule "start" was treated as more urgent than "finish". Conflicts:
+    "start" cannot fire before "finish": calls to state.write vs. state.read
+    "finish" cannot fire before "start": calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 92, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "capture". Conflicts:
+    "configure" cannot fire before "capture":
+      calls to state.write vs. state.read
+    "capture" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 92, column 8: (G0010)
+  Rule "start" was treated as more urgent than "capture". Conflicts:
+    "start" cannot fire before "capture": calls to state.write vs. state.read
+    "capture" cannot fire before "start": calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 92, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "complete". Conflicts:
+    "configure" cannot fire before "complete":
+      calls to
+	state.write vs. state.read
+	modeR.write vs. modeR.read
+    "complete" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 92, column 8: (G0010)
+  Rule "start" was treated as more urgent than "complete". Conflicts:
+    "start" cannot fire before "complete": calls to state.write vs. state.read
+    "complete" cannot fire before "start": calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 92, column 8: (G0117)
+  Rule `start' shadows the effects of `countCycles' when they execute in the
+  same clock cycle. Affected method calls:
+    cycleR.write
+  To silence this warning, use the `-no-warn-action-shadowing' flag.
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than
+  "acceptInnerWord". Conflicts:
+    "configure" cannot fire before "acceptInnerWord":
+      calls to
+	state.write vs. state.read
+	messageBytesR.write vs. messageBytesR.read
+	blockBytesR.write vs. blockBytesR.read
+    "acceptInnerWord" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "acceptInnerWord". Conflicts:
+    "start" cannot fire before "acceptInnerWord":
+      calls to
+	state.write vs. state.read
+	feedWordR.write vs. feedWordR.read
+    "acceptInnerWord" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "acceptKeyWord". Conflicts:
+    "configure" cannot fire before "acceptKeyWord":
+      calls to
+	state.write vs. state.read
+	keyBytesR.write vs. keyBytesR.read
+    "acceptKeyWord" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "acceptKeyWord". Conflicts:
+    "start" cannot fire before "acceptKeyWord":
+      calls to
+	state.write vs. state.read
+	feedWordR.write vs. feedWordR.read
+    "acceptKeyWord" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than
+  "enterInnerFeed". Conflicts:
+    "configure" cannot fire before "enterInnerFeed":
+      calls to state.write vs. state.read
+    "enterInnerFeed" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "enterInnerFeed". Conflicts:
+    "start" cannot fire before "enterInnerFeed":
+      calls to state.write vs. state.read
+    "enterInnerFeed" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "enterKeyFeed". Conflicts:
+    "configure" cannot fire before "enterKeyFeed":
+      calls to state.write vs. state.read
+    "enterKeyFeed" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "enterKeyFeed". Conflicts:
+    "start" cannot fire before "enterKeyFeed":
+      calls to state.write vs. state.read
+    "enterKeyFeed" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than
+  "acceptOuterWord". Conflicts:
+    "configure" cannot fire before "acceptOuterWord":
+      calls to
+	state.write vs. state.read
+	blockBytesR.write vs. blockBytesR.read
+	digestBytesR.write vs. digestBytesR.read
+    "acceptOuterWord" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "acceptOuterWord". Conflicts:
+    "start" cannot fire before "acceptOuterWord":
+      calls to
+	state.write vs. state.read
+	feedWordR.write vs. feedWordR.read
+    "acceptOuterWord" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than
+  "enterOuterFeed". Conflicts:
+    "configure" cannot fire before "enterOuterFeed":
+      calls to state.write vs. state.read
+    "enterOuterFeed" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "enterOuterFeed". Conflicts:
+    "start" cannot fire before "enterOuterFeed":
+      calls to state.write vs. state.read
+    "enterOuterFeed" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "finishInner". Conflicts:
+    "configure" cannot fire before "finishInner":
+      calls to state.write vs. state.read
+    "finishInner" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "finishInner". Conflicts:
+    "start" cannot fire before "finishInner":
+      calls to state.write vs. state.read
+    "finishInner" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "finishKey". Conflicts:
+    "configure" cannot fire before "finishKey":
+      calls to state.write vs. state.read
+    "finishKey" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "finishKey". Conflicts:
+    "start" cannot fire before "finishKey":
+      calls to state.write vs. state.read
+    "finishKey" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "finishOuter". Conflicts:
+    "configure" cannot fire before "finishOuter":
+      calls to state.write vs. state.read
+    "finishOuter" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "finishOuter". Conflicts:
+    "start" cannot fire before "finishOuter":
+      calls to state.write vs. state.read
+    "finishOuter" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "captureInner". Conflicts:
+    "configure" cannot fire before "captureInner":
+      calls to state.write vs. state.read
+    "captureInner" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "captureInner". Conflicts:
+    "start" cannot fire before "captureInner":
+      calls to state.write vs. state.read
+    "captureInner" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "captureKey". Conflicts:
+    "configure" cannot fire before "captureKey":
+      calls to state.write vs. state.read
+    "captureKey" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "captureKey". Conflicts:
+    "start" cannot fire before "captureKey":
+      calls to state.write vs. state.read
+    "captureKey" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "captureOuter". Conflicts:
+    "configure" cannot fire before "captureOuter":
+      calls to state.write vs. state.read
+    "captureOuter" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "captureOuter". Conflicts:
+    "start" cannot fire before "captureOuter":
+      calls to state.write vs. state.read
+    "captureOuter" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "startOuter". Conflicts:
+    "configure" cannot fire before "startOuter":
+      calls to
+	state.write vs. state.read
+	modeR.write vs. modeR.read
+	blockBytesR.write vs. blockBytesR.read
+	digestBytesR.write vs. digestBytesR.read
+    "startOuter" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "startOuter". Conflicts:
+    "start" cannot fire before "startOuter":
+      calls to state.write vs. state.read
+    "startOuter" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than
+  "startInnerAfterKey". Conflicts:
+    "configure" cannot fire before "startInnerAfterKey":
+      calls to
+	state.write vs. state.read
+	modeR.write vs. modeR.read
+	messageBytesR.write vs. messageBytesR.read
+	blockBytesR.write vs. blockBytesR.read
+    "startInnerAfterKey" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than
+  "startInnerAfterKey". Conflicts:
+    "start" cannot fire before "startInnerAfterKey":
+      calls to state.write vs. state.read
+    "startInnerAfterKey" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "configure" was treated as more urgent than "completeOuter". Conflicts:
+    "configure" cannot fire before "completeOuter":
+      calls to
+	state.write vs. state.read
+	modeR.write vs. modeR.read
+    "completeOuter" cannot fire before "configure":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0010)
+  Rule "start" was treated as more urgent than "completeOuter". Conflicts:
+    "start" cannot fire before "completeOuter":
+      calls to state.write vs. state.read
+    "completeOuter" cannot fire before "start":
+      calls to state.write vs. state.read
+Warning: "/home/joel/Documents/trusted-soc/sha/Sha2Adapters.bsv", line 205, column 8: (G0117)
+  Rule `start' shadows the effects of `countCycles' when they execute in the
+  same clock cycle. Affected method calls:
+    cycleR.write
+  To silence this warning, use the `-no-warn-action-shadowing' flag.

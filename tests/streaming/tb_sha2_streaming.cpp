@@ -75,6 +75,7 @@ int main(int argc, char **argv) {
   dut->EN_start = 0;
   dut->EN_put = 0;
   dut->EN_finish = 0;
+  dut->EN_clear = 0;
   uint64_t cycles = 0;
   for (int i = 0; i < 5; ++i) tick(dut, cycles);
   dut->RST_N = 1;
@@ -84,6 +85,11 @@ int main(int argc, char **argv) {
   std::string messageText, expected;
   while (vectors >> mode >> messageText >> expected) {
     const auto message = from_hex(messageText);
+    // start is legal from SIdle, SDone and SError; never drive it unready.
+    if (!dut->RDY_start) {
+      std::cerr << "FAIL mode=" << mode << " start not ready\n";
+      return 13;
+    }
     dut->start_mode = mode;
     dut->start_messageBytes = message.size();
     dut->EN_start = 1;
@@ -133,8 +139,31 @@ int main(int argc, char **argv) {
                 << "\nexpected " << expected << "\nactual   " << actual << "\n";
       return 12;
     }
+    // Alternate vectors leave via clear (SDone -> SIdle, result scrubbed);
+    // the others restart directly from SDone.
+    bool cleared = false;
+    if (count % 2 == 1) {
+      if (!dut->RDY_clear) {
+        std::cerr << "FAIL mode=" << mode << " clear not ready in SDone\n";
+        return 14;
+      }
+      dut->EN_clear = 1;
+      tick(dut, cycles);
+      dut->EN_clear = 0;
+      tick(dut, cycles);
+      bool digestZero = true;
+      for (size_t i = 0; i < sizeof(dut->digest) / sizeof(dut->digest[0]); ++i)
+        if (dut->digest[i] != 0) digestZero = false;
+      if (dut->done || dut->error || dut->busy || dut->acceptedBytes != 0 ||
+          !digestZero || dut->RDY_clear || !dut->RDY_start) {
+        std::cerr << "FAIL mode=" << mode << " clear did not return to idle\n";
+        return 15;
+      }
+      cleared = true;
+    }
     std::cout << "PASS mode=" << mode << " length=" << message.size()
-              << " cycles=" << cycles << "\n";
+              << " cycles=" << cycles << (cleared ? " clear" : " restart")
+              << "\n";
     ++count;
   }
   std::cout << "vectors=" << count << "\n";

@@ -45,6 +45,11 @@ words:
 | `acceptedBytes` | Count of consumed message bytes |
 | `done` / `error` | Terminal status |
 | `digest` | Canonical top-aligned digest |
+| `clear` | From `done`/`error`: scrub digest and counters, return to idle |
+
+`start` is accepted when idle and also directly from `done` or `error`, so one
+instance can be reused without `clear`. `clear` is for callers that must scrub
+the previous digest before the next operation (e.g. the DASH hub).
 
 Legal masks are `4'hf` (4 bytes), `4'he` (3), `4'hc` (2), and `4'h8` (1).
 The partial mask is only legal for the final word. A length whose conversion

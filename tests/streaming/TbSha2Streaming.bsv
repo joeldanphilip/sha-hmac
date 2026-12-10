@@ -12,6 +12,7 @@ package TbSha2Streaming;
     method Bool error;
     method Bit#(512) digest;
     method Bit#(64) acceptedBytes;
+    method Action clear;
   endinterface
 
   (* synthesize *)
@@ -26,5 +27,6 @@ package TbSha2Streaming;
     method error = dut.error;
     method digest = dut.digest;
     method acceptedBytes = dut.acceptedBytes;
+    method clear = dut.clear;
   endmodule
 endpackage
